@@ -1,4 +1,10 @@
 import BookEvent from "@/components/BookEvent";
+import EventCard from "@/components/EventCard";
+
+import { IEvent } from "@/database";
+
+import { getSimilarEventsBySlug } from "@/lib/actions/event.actions";
+
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -90,6 +96,8 @@ const EventDetailsPage = async ({
 
     const bookings = 10;
 
+    const similarEvents: IEvent[] = await getSimilarEventsBySlug(slug);
+
     return (
         <section id="event">
             <div className="header">
@@ -153,7 +161,7 @@ const EventDetailsPage = async ({
                 </div>
 
                 {/* RIGHT SIDE - Booking Form */}
-                <div className="booking">
+                <aside className="booking">
                     <div className="signup-card">
                         <h2>Book Your Spot</h2>
                         {bookings > 0 ? (
@@ -169,6 +177,19 @@ const EventDetailsPage = async ({
 
                         <BookEvent />
                     </div>
+                </aside>
+            </div>
+
+            <div className="flex w-full flex-col gap-4 pt-20">
+                <h2>Similar Events</h2>
+                <div className="events">
+                    {similarEvents.length > 0 &&
+                        similarEvents.map((similarEvent: IEvent) => (
+                            <EventCard
+                                key={similarEvent.id}
+                                {...similarEvent}
+                            />
+                        ))}
                 </div>
             </div>
         </section>
