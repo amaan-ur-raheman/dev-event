@@ -1,36 +1,173 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎯 DevEvent - Developer Event Management Platform
 
-## Getting Started
+> **The Hub for Every Dev Event You Can't Miss**
 
-First, run the development server:
+A modern, full-stack event management platform built with Next.js 16, designed specifically for developer events and tech meetups. Features real-time booking, analytics tracking, and intelligent event recommendations.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 📸 Screenshots
+
+### Home Page
+![Home Page](./public/readme/home-page.png)
+
+### Event Details & Booking
+![Event Details Page](./public/readme/event-details-page.png)
+
+## ✨ Features
+
+- **🎪 Event Discovery** - Browse and explore developer events with rich details
+- **📅 Event Management** - Create, edit, and manage events with comprehensive information
+- **🎫 Smart Booking System** - Real-time event booking with email notifications
+- **🔍 Similar Events** - AI-powered recommendations based on event tags
+- **📊 Analytics Integration** - PostHog analytics for tracking user engagement
+- **⚡ Performance Optimized** - Component caching and React Compiler integration
+- **📱 Responsive Design** - Mobile-first design with Tailwind CSS
+- **🖼️ Image Management** - Cloudinary integration for optimized image handling
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **Next.js 16** - React framework with App Router
+- **React 19** - Latest React with concurrent features
+- **TypeScript** - Type-safe development
+- **Tailwind CSS 4** - Utility-first CSS framework
+- **Lucide React** - Beautiful icon library
+
+### Backend & Database
+- **MongoDB** - NoSQL database with Mongoose ODM
+- **Cloudinary** - Image storage and optimization
+- **PostHog** - Product analytics and user tracking
+
+### Performance & Developer Experience
+- **React Compiler** - Automatic optimization
+- **Component Caching** - Next.js caching strategies
+- **ESLint** - Code linting and formatting
+- **Babel Plugin React Compiler** - Enhanced React optimizations
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ or Bun
+- MongoDB database
+- Cloudinary account
+- PostHog account (optional)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/amaan-ur-raheman/dev-event.git
+   cd dev-event
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   bun install
+   ```
+
+3. **Environment Setup**
+   Create a `.env` file in the root directory:
+   ```env
+   NEXT_PUBLIC_BASE_URL=http://localhost:3000
+   MONGODB_URI=your_mongodb_connection_string
+   CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+   CLOUDINARY_API_KEY=your_cloudinary_api_key
+   CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+   NEXT_PUBLIC_POSTHOG_KEY=your_posthog_key
+   NEXT_PUBLIC_POSTHOG_HOST=https://app.posthog.com
+   ```
+
+4. **Run the development server**
+   ```bash
+   npm run dev
+   # or
+   bun dev
+   ```
+
+5. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 📁 Project Structure
+
+```
+dev-event/
+├── app/                    # Next.js App Router
+│   ├── api/               # API routes
+│   ├── events/            # Event pages
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx           # Home page
+├── components/            # Reusable React components
+│   ├── BookEvent.tsx      # Event booking form
+│   ├── EventCard.tsx      # Event display card
+│   ├── LightRays.tsx      # Background animation
+│   └── Navbar.tsx         # Navigation component
+├── database/              # Database models and types
+│   ├── event.model.ts     # Event schema
+│   └── booking.model.ts   # Booking schema
+├── lib/                   # Utility functions
+│   ├── actions/           # Server actions
+│   └── mongodb.ts         # Database connection
+└── public/                # Static assets
+    ├── icons/             # SVG icons
+    └── readme/            # README images
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎯 Key Features Explained
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Event Management
+- **Rich Event Details**: Comprehensive event information including agenda, organizer details, and tags
+- **Image Upload**: Seamless image handling with Cloudinary optimization
+- **Dynamic Routing**: SEO-friendly URLs with event slugs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Booking System
+- **Real-time Booking**: Instant event registration with database persistence
+- **Analytics Tracking**: User engagement tracking with PostHog
+- **Error Handling**: Robust error management and user feedback
 
-## Learn More
+### Performance Optimization
+- **Component Caching**: Automatic caching with 1-hour TTL
+- **React Compiler**: Automatic React optimizations
+- **Image Optimization**: Next.js Image component with Cloudinary
 
-To learn more about Next.js, take a look at the following resources:
+### Similar Events Algorithm
+- **Tag-based Matching**: Intelligent event recommendations
+- **Database Optimization**: Efficient MongoDB queries with exclusion logic
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-## Deploy on Vercel
+## 🤝 Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Built with [Next.js](https://nextjs.org/)
+- Styled with [Tailwind CSS](https://tailwindcss.com/)
+- Icons by [Lucide](https://lucide.dev/)
+- Analytics by [PostHog](https://posthog.com/)
+- Images by [Cloudinary](https://cloudinary.com/)
+
+---
+
+<div align="center">
+  <p>Made with ❤️ for the developer community</p>
+  <p>
+    <a href="https://github.com/amaan-ur-raheman/dev-event">⭐ Star this repo</a> •
+    <a href="https://github.com/amaan-ur-raheman/dev-event/issues">🐛 Report Bug</a> •
+    <a href="https://github.com/amaan-ur-raheman/dev-event/issues">💡 Request Feature</a>
+  </p>
+</div>
