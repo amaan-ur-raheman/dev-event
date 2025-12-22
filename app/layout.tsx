@@ -4,6 +4,7 @@ import { Schibsted_Grotesk, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import LightRays from "@/components/LightRays";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const schibstedGrotesk = Schibsted_Grotesk({
     variable: "--font-schibsted-grotesk",
@@ -87,7 +88,7 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body
-                className={`${schibstedGrotesk.variable} ${martianMono.variable} min-h-screen antialiased`}
+                className={`${schibstedGrotesk.variable} ${martianMono.variable} min-h-screen antialiased flex flex-col`}
             >
                 <Navbar />
 
@@ -105,7 +106,8 @@ export default function RootLayout({
                     />
                 </div>
 
-                <main>{children}</main>
+                <main className="flex-1">{children}</main>
+                <Footer />
             </body>
         </html>
     );
