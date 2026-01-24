@@ -18,6 +18,7 @@ interface FormErrors {
 
 const LoginForm = () => {
     const searchParams = useSearchParams();
+    const router = useRouter();
     const [formData, setFormData] = useState<FormData>({
         email: "",
         password: "",
