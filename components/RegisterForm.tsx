@@ -20,6 +20,7 @@ interface FormErrors {
 }
 
 const RegisterForm = () => {
+    const router = useRouter();
     const [formData, setFormData] = useState<FormData>({
         name: "",
         email: "",
