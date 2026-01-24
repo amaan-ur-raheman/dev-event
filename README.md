@@ -17,6 +17,8 @@ A modern, full-stack event management platform built with Next.js 16, designed s
 - **🎪 Event Discovery** - Browse and explore developer events with rich details
 - **📅 Event Management** - Create, edit, and manage events with comprehensive information
 - **🎫 Smart Booking System** - Real-time event booking with email notifications
+- **👤 User Authentication** - Secure user registration and login system
+- **🔐 Password Security** - Bcrypt password hashing with strength validation
 - **🔍 Similar Events** - AI-powered recommendations based on event tags
 - **📊 Analytics Integration** - PostHog analytics for tracking user engagement
 - **⚡ Performance Optimized** - Component caching and React Compiler integration
@@ -34,6 +36,7 @@ A modern, full-stack event management platform built with Next.js 16, designed s
 
 ### Backend & Database
 - **MongoDB** - NoSQL database with Mongoose ODM
+- **Bcrypt** - Password hashing and authentication
 - **Cloudinary** - Image storage and optimization
 - **PostHog** - Product analytics and user tracking
 
@@ -94,19 +97,28 @@ A modern, full-stack event management platform built with Next.js 16, designed s
 dev-event/
 ├── app/                    # Next.js App Router
 │   ├── api/               # API routes
+│   │   └── auth/          # Authentication endpoints
 │   ├── events/            # Event pages
+│   ├── register/          # User registration page
+│   ├── login/             # User login page
 │   ├── layout.tsx         # Root layout
 │   └── page.tsx           # Home page
 ├── components/            # Reusable React components
 │   ├── BookEvent.tsx      # Event booking form
 │   ├── EventCard.tsx      # Event display card
+│   ├── RegisterForm.tsx   # User registration form
+│   ├── LoginForm.tsx      # User login form
 │   ├── LightRays.tsx      # Background animation
 │   └── Navbar.tsx         # Navigation component
 ├── database/              # Database models and types
 │   ├── event.model.ts     # Event schema
-│   └── booking.model.ts   # Booking schema
+│   ├── booking.model.ts   # Booking schema
+│   └── user.model.ts      # User schema
 ├── lib/                   # Utility functions
 │   ├── actions/           # Server actions
+│   │   ├── event.actions.ts
+│   │   ├── booking.actions.ts
+│   │   └── user.actions.ts
 │   └── mongodb.ts         # Database connection
 └── public/                # Static assets
     ├── icons/             # SVG icons
@@ -114,6 +126,12 @@ dev-event/
 ```
 
 ## 🎯 Key Features Explained
+
+### User Authentication
+- **Secure Registration**: Email validation, password strength requirements, and bcrypt hashing
+- **Login System**: Secure authentication with proper error handling
+- **Form Validation**: Client-side and server-side validation for better UX
+- **Password Security**: Strong password requirements with visual feedback
 
 ### Event Management
 - **Rich Event Details**: Comprehensive event information including agenda, organizer details, and tags
