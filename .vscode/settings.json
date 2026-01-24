@@ -1,12 +1,14 @@
 {
-    "cSpell.words": [
-        "fract",
-        "Hackathon",
-        "Hackathons",
-        "highp",
-        "maxlength",
-        "posthog",
-        "schibsted",
-        "turbopack"
-    ]
+	"cSpell.words": [
+		"fract",
+		"Hackathon",
+		"Hackathons",
+		"highp",
+		"maxlength",
+		"posthog",
+		"schibsted",
+		"turbopack"
+	],
+	"python-envs.defaultEnvManager": "ms-python.python:system",
+	"python-envs.pythonProjects": []
 }
