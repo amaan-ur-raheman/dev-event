@@ -19,6 +19,8 @@ const Navbar = () => {
                     <Link href="/">Home</Link>
                     <Link href="/">Events</Link>
                     <Link href="/">Create Event</Link>
+                    <Link href="/profile">Profile</Link>
+                    <Link href="/settings">Settings</Link>
                     <Link href="/login">Login</Link>
                     <Link href="/register">Register</Link>
                 </ul>

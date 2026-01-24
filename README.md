@@ -19,6 +19,9 @@ A modern, full-stack event management platform built with Next.js 16, designed s
 - **🎫 Smart Booking System** - Real-time event booking with email notifications
 - **👤 User Authentication** - Secure user registration and login system
 - **🔐 Password Security** - Bcrypt password hashing with strength validation
+- **👥 User Profile Dashboard** - Comprehensive profile management and booking history
+- **⚙️ Account Settings** - Password changes, notification preferences, and account management
+- **📧 Email Verification** - Secure email verification system with token-based validation
 - **🔍 Similar Events** - AI-powered recommendations based on event tags
 - **📊 Analytics Integration** - PostHog analytics for tracking user engagement
 - **⚡ Performance Optimized** - Component caching and React Compiler integration
@@ -97,10 +100,15 @@ A modern, full-stack event management platform built with Next.js 16, designed s
 dev-event/
 ├── app/                    # Next.js App Router
 │   ├── api/               # API routes
-│   │   └── auth/          # Authentication endpoints
+│   │   ├── auth/          # Authentication endpoints
+│   │   ├── user/          # User management endpoints
+│   │   └── bookings/      # Booking management endpoints
 │   ├── events/            # Event pages
 │   ├── register/          # User registration page
 │   ├── login/             # User login page
+│   ├── profile/           # User profile dashboard
+│   ├── settings/          # Account settings page
+│   ├── verify-email/      # Email verification page
 │   ├── layout.tsx         # Root layout
 │   └── page.tsx           # Home page
 ├── components/            # Reusable React components
@@ -108,6 +116,9 @@ dev-event/
 │   ├── EventCard.tsx      # Event display card
 │   ├── RegisterForm.tsx   # User registration form
 │   ├── LoginForm.tsx      # User login form
+│   ├── ProfileDashboard.tsx # User profile management
+│   ├── SettingsPanel.tsx  # Account settings panel
+│   ├── EmailVerification.tsx # Email verification component
 │   ├── LightRays.tsx      # Background animation
 │   └── Navbar.tsx         # Navigation component
 ├── database/              # Database models and types
@@ -127,11 +138,13 @@ dev-event/
 
 ## 🎯 Key Features Explained
 
-### User Authentication
+### User Authentication & Management
 - **Secure Registration**: Email validation, password strength requirements, and bcrypt hashing
 - **Login System**: Secure authentication with proper error handling
+- **Profile Dashboard**: Complete user profile management with booking history
+- **Account Settings**: Password changes, notification preferences, and security options
+- **Email Verification**: Token-based email verification system for account security
 - **Form Validation**: Client-side and server-side validation for better UX
-- **Password Security**: Strong password requirements with visual feedback
 
 ### Event Management
 - **Rich Event Details**: Comprehensive event information including agenda, organizer details, and tags
@@ -140,6 +153,7 @@ dev-event/
 
 ### Booking System
 - **Real-time Booking**: Instant event registration with database persistence
+- **Booking Management**: View and cancel bookings from user dashboard
 - **Analytics Tracking**: User engagement tracking with PostHog
 - **Error Handling**: Robust error management and user feedback
 
